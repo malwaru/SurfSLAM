@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="490" viewBox="0 0 1000 490">
+  <rect width="1000" height="490" fill="white"/>
+  <style>
+    text { font-family: DejaVu Sans, sans-serif; fill: #263d4f; font-size: 22px; }
+    .small { font-size: 19px; }
+    .rayL { stroke: #2874a5; stroke-width: 4; fill: none; }
+    .rayR { stroke: #b56b24; stroke-width: 4; fill: none; }
+    .guide { stroke: #8d9ba4; stroke-width: 2; stroke-dasharray: 8 6; fill: none; }
+  </style>
+  <text x="500" y="35" text-anchor="middle" font-weight="bold">Rectified stereo: one 3-D point, two image positions</text>
+  <circle cx="550" cy="90" r="8" fill="#334d60"/>
+  <text x="569" y="96">Scene point P = (X, Z)</text>
+  <line x1="550" y1="90" x2="330" y2="395" class="rayL"/>
+  <line x1="550" y1="90" x2="670" y2="395" class="rayR"/>
+  <line x1="330" y1="395" x2="330" y2="90" class="guide"/>
+  <line x1="670" y1="395" x2="670" y2="90" class="guide"/>
+  <line x1="190" y1="275" x2="810" y2="275" stroke="#738e9f" stroke-width="3"/>
+  <text x="160" y="265" class="small">virtual image planes</text>
+  <circle cx="416.6" cy="275" r="7" fill="#2874a5"/>
+  <circle cx="622.8" cy="275" r="7" fill="#b56b24"/>
+  <circle cx="330" cy="395" r="12" fill="#2874a5"/>
+  <circle cx="670" cy="395" r="12" fill="#b56b24"/>
+  <text x="280" y="430">Left camera</text>
+  <text x="608" y="430">Right camera</text>
+  <line x1="330" y1="460" x2="670" y2="460" stroke="#526579" stroke-width="3"/>
+  <line x1="330" y1="450" x2="330" y2="470" stroke="#526579" stroke-width="3"/>
+  <line x1="670" y1="450" x2="670" y2="470" stroke="#526579" stroke-width="3"/>
+  <text x="500" y="483" text-anchor="middle">baseline B</text>
+  <line x1="450" y1="300" x2="450" y2="340" stroke="#2874a5" stroke-width="2"/>
+  <text x="445" y="365" text-anchor="middle" class="small">uL - cx &gt; 0</text>
+  <line x1="600" y1="300" x2="600" y2="340" stroke="#b56b24" stroke-width="2"/>
+  <text x="603" y="365" text-anchor="middle" class="small">uR - cx &lt; 0</text>
+  <text x="855" y="184" text-anchor="middle">Z</text>
+  <line x1="840" y1="90" x2="840" y2="395" class="guide"/>
+  <text x="800" y="220" class="small">d = uL - uR</text>
+  <text x="800" y="245" class="small">Z = fB / d</text>
+</svg>

@@ -1,0 +1,17 @@
+digraph Pipeline {
+  graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.3, ranksep=0.45];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=13, margin="0.18,0.12", color="#28516c", fillcolor="#e8f3fa"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#526579", arrowsize=0.8];
+  stereo [label="Stereo pair"];
+  depth [label="DEFOM disparity\nand metric depth"];
+  place [label="Place recognition\nand registration"];
+  sensors [label="IMU + DVL\n+ barometer", fillcolor="#edf7e9", color="#47774a"];
+  graphnode [label="Pose graph\niSAM2", fillcolor="#fff3db", color="#9b7624"];
+  map [label="Final poses + depth\npoint-cloud map"];
+  stereo -> depth;
+  depth -> place [label="geometry"];
+  sensors -> graphnode [label="sensor factors"];
+  place -> graphnode [label="gated relative pose"];
+  depth -> map [label="stored depth"];
+  graphnode -> map [label="optimized poses"];
+}

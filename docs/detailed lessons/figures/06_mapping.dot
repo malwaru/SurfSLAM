@@ -1,0 +1,13 @@
+digraph Mapping {
+  graph [rankdir=LR, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.5];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, margin="0.14,0.10", color="#28516c", fillcolor="#e8f3fa"];
+  edge [color="#526579", fontname="DejaVu Sans", fontsize=10];
+  depth [label="Stored depth\n+ camera intrinsics"];
+  local [label="Back-project to\ncamera coordinates"];
+  clean [label="Clean points\nand depth limits"];
+  poses [label="Final optimized\ncamera poses", fillcolor="#fff3db", color="#9b7624"];
+  world [label="Transform points\ninto world"];
+  merged [label="Union of\nkeyframe clouds", fillcolor="#edf7e9", color="#47774a"];
+  depth -> local -> clean -> world -> merged;
+  poses -> world;
+}

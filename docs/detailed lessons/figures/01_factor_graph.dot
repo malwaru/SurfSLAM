@@ -1,0 +1,16 @@
+graph FactorGraph {
+  graph [rankdir=LR, bgcolor="white", pad=0.25, nodesep=0.38, ranksep=0.6];
+  node [fontname="DejaVu Sans", fontsize=12];
+  edge [color="#607789", penwidth=1.5];
+  x0 [shape=circle, label="x0", style=filled, fillcolor="#e8f3fa", color="#28516c"];
+  x1 [shape=circle, label="x1", style=filled, fillcolor="#e8f3fa", color="#28516c"];
+  x2 [shape=circle, label="x2", style=filled, fillcolor="#e8f3fa", color="#28516c"];
+  prior [shape=box, label="prior", style="rounded,filled", fillcolor="#edf7e9", color="#47774a"];
+  f01 [shape=box, label="IMU + DVL", style="rounded,filled", fillcolor="#edf7e9", color="#47774a"];
+  f12 [shape=box, label="IMU + DVL", style="rounded,filled", fillcolor="#edf7e9", color="#47774a"];
+  baro [shape=box, label="pressure", style="rounded,filled", fillcolor="#edf7e9", color="#47774a"];
+  loop [shape=box, label="stereo loop closure", style="rounded,filled", fillcolor="#fff3db", color="#9b7624"];
+  prior -- x0 -- f01 -- x1 -- f12 -- x2;
+  baro -- x1;
+  x0 -- loop -- x2;
+}

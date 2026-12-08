@@ -1,0 +1,10 @@
+digraph Loop {
+  graph [rankdir=LR, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.6];
+  node [shape=circle, style=filled, fontname="DejaVu Sans", fontsize=12, color="#28516c", fillcolor="#e8f3fa"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#526579"];
+  a [label="x0"]; b [label="x1"]; c [label="x2"]; d [label="x3"];
+  a -> b [label="odometry"];
+  b -> c [label="odometry"];
+  c -> d [label="odometry"];
+  a -> d [label="accepted loop closure", color="#ba7c00", fontcolor="#805700", constraint=false, penwidth=2];
+}

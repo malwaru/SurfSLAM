@@ -1,0 +1,12 @@
+digraph Registration {
+  graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.25, ranksep=0.28];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, margin="0.14,0.10", color="#28516c", fillcolor="#e8f3fa"];
+  edge [color="#526579", arrowsize=0.7];
+  vlad [label="VLAD\nretrieve candidates"];
+  match [label="SuperGlue +\nepipolar RANSAC"];
+  lift [label="Valid stereo depth\nlift matches to 3-D"];
+  fit [label="3-D RANSAC\n+ Kabsch"];
+  gicp [label="Dense GICP\nrefinement", fillcolor="#fff3db", color="#9b7624"];
+  gate [label="Tracker gate\nthen pose graph", fillcolor="#edf7e9", color="#47774a"];
+  vlad -> match -> lift -> fit -> gicp -> gate;
+}

@@ -84,6 +84,9 @@ See **[docs/docker.md](docs/docker.md)** for more details.
 
 ## Running the Method
 
+For an explanation of the mathematics and implementation, see the
+[detailed lessons](docs/detailed%20lessons/README.md).
+
 All commands below run inside the docker container. Note that if you are running outside of docker, you will need to manually build and install the `turtlmap` bindings. To run SLAM on a sequence:
 
 ```bash

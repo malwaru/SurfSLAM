@@ -1,0 +1,15 @@
+digraph Sensors {
+  graph [rankdir=LR, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.6];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, margin="0.16,0.12", color="#28516c", fillcolor="#e8f3fa"];
+  edge [color="#526579", fontname="DejaVu Sans", fontsize=10];
+  imu [label="IMU samples\nacceleration + rotation"];
+  dvl [label="DVL velocities\nbottom-relative"];
+  pressure [label="Pressure samples"];
+  preimu [label="IMU preintegration\nrotation, velocity, position", fillcolor="#edf7e9", color="#47774a"];
+  predvl [label="Rotate + integrate\nvelocity to displacement", fillcolor="#edf7e9", color="#47774a"];
+  depth [label="Hydrostatics\npressure to depth", fillcolor="#edf7e9", color="#47774a"];
+  factor [label="Graph factors for\nkeyframe states i and j", fillcolor="#fff3db", color="#9b7624"];
+  imu -> preimu -> factor;
+  dvl -> predvl -> factor;
+  pressure -> depth -> factor;
+}
